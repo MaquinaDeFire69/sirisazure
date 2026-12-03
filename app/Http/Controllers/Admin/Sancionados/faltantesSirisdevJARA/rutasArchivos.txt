@@ -1,0 +1,9 @@
+resources\views\admin\sancionados\expediente.blade.php
+app\Http\Controllers\Admin\Sancionados\ExpedienteSancionadosController.php
+resources\views\admin\sancionados\index.blade.php
+resources\views\admin\sancionados\pdf_export.blade.php
+resources\views\admin\informeQuincenal\periodo.blade.php
+app\Http\Controllers\Admin\Sancionados\ReportesController.php  
+app\Http\Controllers\Admin\InformeQuincenal\PeriodoInformadoController.php 
+ 
+  

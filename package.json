@@ -1,0 +1,39 @@
+{
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite"
+    },
+    "devDependencies": {
+        "@popperjs/core": "^2.11.6",
+        "@tailwindcss/forms": "^0.5.2",
+        "@tailwindcss/vite": "^4.0.0",
+        "alpinejs": "^3.4.2",
+        "axios": "^1.7.4",
+        "bootstrap": "^5.2.3",
+        "concurrently": "^9.0.1",
+        "laravel-vite-plugin": "^3.1.0",
+        "sass": "^1.56.1",
+        "vite": "^8.0.16",
+        "vite-plugin-static-copy": "^4.0.0"
+    },
+    "dependencies": {
+        "@fontsource/nunito": "^5.2.7",
+        "@fortawesome/fontawesome-free": "^7.2.0",
+        "@popperjs/core": "^2.11.8",
+        "@sweetalert2/theme-dark": "^5.0.27",
+        "apexcharts": "^5.10.6",
+        "autoprefixer": "^10.4.27",
+        "bootstrap": "^5.3.8",
+        "bootstrap-icons": "^1.13.1",
+        "choices.js": "^11.2.1",
+        "datatables.net": "^2.3.7",
+        "datatables.net-bs5": "^2.3.8",
+        "feather-icons": "^4.29.2",
+        "jquery": "^4.0.0",
+        "perfect-scrollbar": "^1.5.6",
+        "sass": "^1.98.0",
+        "sweetalert2": "^11.26.24"
+    }
+}
