@@ -58,5 +58,5 @@ jobs:
       - name: Deploy to App Service
         uses: azure/webapps-deploy@v3
         with:
-          app-name: ${{ vars.AZURE_WEBAPP_NAME }}
+          app-name: siris
           package: ${{ runner.temp }}/laravel-app.zip
