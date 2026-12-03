@@ -48,6 +48,17 @@ jobs:
           cd "$RUNNER_TEMP/package"
           zip -qr "$RUNNER_TEMP/laravel-app.zip" .
 
+      - name: Verify Azure App Name
+        run: |
+          if [ -z "$AZURE_WEBAPP_NAME" ]; then
+            echo "ERROR: AZURE_WEBAPP_NAME está vacío"
+            exit 1
+          else
+            echo "Azure App Service configurado correctamente"
+          fi
+        env:
+          AZURE_WEBAPP_NAME: ${{ secrets.AZURE_WEBAPP_NAME }}
+
       - name: Sign in to Azure
         uses: azure/login@v2
         with:
