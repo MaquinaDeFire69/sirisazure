@@ -3,7 +3,7 @@ name: Deploy Laravel to Azure App Service
 on:
   push:
     branches:
-      - sirisdevJARA
+      - main
   workflow_dispatch:
 
 permissions:
