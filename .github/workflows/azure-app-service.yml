@@ -42,9 +42,11 @@ jobs:
       - name: Prepare deployment package
         run: |
           mkdir -p "$RUNNER_TEMP/package"
-          git archive HEAD | tar -x -C "$RUNNER_TEMP/package"
+          rsync -av --exclude='.git' --exclude='node_modules' --exclude='tests' --exclude='.github' ./ "$RUNNER_TEMP/package/"
           cp -a vendor "$RUNNER_TEMP/package/vendor"
-          cp -a public/build "$RUNNER_TEMP/package/public/build"
+          if [ -d public/build ]; then
+            cp -a public/build "$RUNNER_TEMP/package/public/build"
+          fi
           cd "$RUNNER_TEMP/package"
           zip -qr "$RUNNER_TEMP/laravel-app.zip" .
 
@@ -54,17 +56,6 @@ jobs:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
-
-      - name: Verify Azure App Name
-        run: |
-          if [ -z "$AZURE_WEBAPP_NAME" ]; then
-            echo "ERROR: AZURE_WEBAPP_NAME está vacío"
-            exit 1
-          else
-            echo "Azure App Service configurado correctamente"
-          fi
-        env:
-          AZURE_WEBAPP_NAME: ${{ secrets.AZURE_WEBAPP_NAME }}
 
       - name: Deploy to App Service
         uses: azure/webapps-deploy@v3
