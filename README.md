@@ -18,7 +18,7 @@ El video usa Azure App Service con MySQL. Este proyecto usa PostgreSQL; configur
    - `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://<tu-app>.azurewebsites.net`
    - `APP_KEY`: genera el valor con `php artisan key:generate --show`; no lo guardes en el repositorio.
    - `LOG_CHANNEL=stderr`
-   - `DB_CONNECTION=pgsql`, `DB_HOST=sirisdb.postgres.database.azure.com`, `DB_PORT=5432`, `DB_DATABASE=sancionados3db`, `DB_USERNAME=<usuario>`, `DB_PASSWORD=<secreto>`, `DB_SSLMODE=require` (confirma el host y la base en tu archivo PBIDS).
+   - `DB_CONNECTION=pgsql`, `AZURE_POSTGRESQL_HOST=sirisdb.postgres.database.azure.com`, `AZURE_POSTGRESQL_PORT=5432`, `AZURE_POSTGRESQL_DBNAME=sancionados3db`, `AZURE_POSTGRESQL_USERNAME=<usuario>`, `AZURE_POSTGRESQL_PASSWORD=<secreto>`, `AZURE_POSTGRESQL_SSLMODE=require` (confirma el host y la base en tu archivo PBIDS). La configuración conserva `DB_*` como alternativa local.
    - `SESSION_DRIVER=file`, `CACHE_STORE=file`, `QUEUE_CONNECTION=sync` para una instancia sin tablas de sesión/cache/cola. Si habilitas varias instancias o colas, configura almacenamiento compartido y sus tablas/worker.
    - Configura también los valores `APP_SIRIS_*` y `APP_API3SLI_*` que requiera tu instalación. Guarda contraseñas y claves únicamente como variables de App Service o referencias de Key Vault.
 3. Configura la red del servidor PostgreSQL para permitir la conexión desde App Service, preferentemente mediante VNet/private endpoint. No habilites acceso desde cualquier IP.
